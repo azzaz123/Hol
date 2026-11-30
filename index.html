@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e6a000">
+<title>Ayuda Repartidor GLS</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f3f5;color:#222}
+header{background:#e6a000;color:#171717;padding:18px;text-align:center}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0}
+nav{display:flex;position:sticky;top:0;background:#222;z-index:5}
+nav button{flex:1;padding:13px 3px;border:0;background:#222;color:white;font-weight:bold;font-size:13px}
+nav button.active{background:#e6a000;color:#111}
+main{padding:12px;max-width:800px;margin:auto}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:15px;margin:12px 0;border-radius:12px;box-shadow:0 2px 6px #0001}
+h2{color:#a36c00;font-size:20px;margin-top:5px}
+h3{margin-bottom:7px}
+p{line-height:1.45}
+.phrase{background:#fff7df;padding:12px;border-radius:8px;margin:9px 0;line-height:1.45}
+.copy{background:#222;color:white;border:0;padding:10px 14px;border-radius:7px;margin-top:8px}
+input{width:100%;padding:13px;border:1px solid #bbb;border-radius:9px;font-size:16px}
+.small{color:#666;font-size:12px;line-height:1.5}
+.category{background:#e6a000;padding:10px;border-radius:8px;margin-top:18px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚚 Ayuda Repartidor GLS</h1>
+<p>Tu ayuda rápida durante la ruta</p>
+</header>
+
+<nav>
+<button class="active" onclick="tab('hablar',this)">Cómo hablar</button>
+<button onclick="tab('pda',this)">Chuleta PDA</button>
+<button onclick="tab('recogidas',this)">Recogidas</button>
+</nav>
+
+<main>
+
+<!-- COMO HABLAR -->
+<section id="hablar" class="active">
+<div class="card">
+<h2>📞 Cómo hablar con clientes</h2>
+
+<h3>Por teléfono antes de entregar</h3>
+<div class="phrase">Buenos días, le llamo de GLS. Soy el repartidor. Estoy cerca de su domicilio para entregarle un paquete.</div>
+<div class="phrase">¿Podría confirmarme si se encuentra en casa para realizar la entrega?</div>
+<div class="phrase">¿Me podría indicar si hay alguien autorizado que pueda recibirlo?</div>
+
+<h3>Si no contesta</h3>
+<div class="phrase">He intentado contactar con usted para realizar la entrega, pero no he conseguido localizarle.</div>
+
+<h3>En persona en una vivienda</h3>
+<div class="phrase">Buenos días, traigo un paquete de GLS a su nombre.</div>
+<div class="phrase">¿Me puede confirmar su nombre para comprobar la entrega?</div>
+<div class="phrase">Perfecto, muchas gracias. Que tenga buen día.</div>
+
+<h3>En un comercio</h3>
+<div class="phrase">Buenos días, vengo de GLS. Traigo un envío para este establecimiento.</div>
+<div class="phrase">¿Hay alguien autorizado para recibir los paquetes?</div>
+
+<h3>Si hay un problema</h3>
+<div class="phrase">Lo siento, no he podido completar la entrega. Tendré que indicar la incidencia correspondiente.</div>
+</div>
+</section>
+
+<!-- CHULETA PDA -->
+<section id="pda">
+<div class="card">
+<h2>📋 Chuleta PDA completa</h2>
+<p>Busca la situación y copia la observación adecuada.</p>
+<input id="busqueda" placeholder="Buscar: ausente, local cerrado, portal..." oninput="buscar()">
+<div id="lista"></div>
+</div>
+</section>
+
+<!-- RECOGIDAS -->
+<section id="recogidas">
+<div class="card">
+<h2>📦 Recogidas</h2>
+
+<h3>Antes de llegar</h3>
+<div class="phrase">Buenos días, le llamo de GLS. Voy a pasar a recoger su paquete. ¿Lo tiene preparado?</div>
+
+<h3>Al llegar</h3>
+<div class="phrase">Buenos días, vengo a realizar la recogida de GLS. ¿Me puede entregar el paquete, por favor?</div>
+
+<h3>Recogida realizada</h3>
+<div class="phrase">Perfecto, ya tengo el paquete. Muchas gracias.</div>
+
+<h3>Cliente ausente</h3>
+<div class="phrase">He pasado a realizar la recogida, pero no he podido localizarle.</div>
+
+<h3>No contesta al teléfono</h3>
+<div class="phrase">He intentado contactar con usted para realizar la recogida, pero no he obtenido respuesta.</div>
+
+<h3>Paquete no preparado</h3>
+<div class="phrase">No se encuentra preparado el envío. ¿Podría indicarme cuándo estará listo?</div>
+
+<h3>Cliente cancela</h3>
+<div class="phrase">De acuerdo, comunicaré que no se ha realizado la recogida.</div>
+
+<h3>Falta un paquete</h3>
+<div class="phrase">La cantidad de bultos preparada no coincide con la recogida solicitada.</div>
+
+<h3>Paquete mal preparado</h3>
+<div class="phrase">El paquete no está preparado correctamente para realizar la recogida.</div>
+
+<h3>Sin etiqueta</h3>
+<div class="phrase">El paquete no dispone de etiqueta identificativa.</div>
+
+<h3>Local cerrado</h3>
+<div class="phrase">Local cerrado en el momento de realizar la recogida.</div>
+
+<h3>Dirección incorrecta</h3>
+<div class="phrase">No se localiza la dirección indicada para la recogida.</div>
+
+<h3>Acceso imposible</h3>
+<div class="phrase">No se puede acceder al punto de recogida.</div>
+</div>
+</section>
+
+<div class="card small">
+Las observaciones son ejemplos orientativos y no sustituyen los códigos oficiales de GLS. Selecciona siempre el motivo real en la PDA. No marques una entrega, rechazo o recogida como realizada si no lo está. Respeta las autorizaciones y los procedimientos de entrega.
+</div>
+
+</main>
+
+<script>
+const incidencias = [
+
+["🏠 VIVIENDAS","Destinatario ausente","Destinatario ausente en el domicilio."],
+["🏠 VIVIENDAS","No responde al timbre","Se llama al timbre sin obtener respuesta."],
+["🏠 VIVIENDAS","No contesta al teléfono","Se intenta contactar telefónicamente sin respuesta."],
+["🏠 VIVIENDAS","Teléfono apagado","No se puede contactar telefónicamente. Teléfono apagado o fuera de cobertura."],
+["🏠 VIVIENDAS","No hay nadie en casa","No se localiza a nadie en el domicilio."],
+["🏠 VIVIENDAS","Destinatario no disponible","Destinatario no disponible para recibir el envío."],
+["🏠 VIVIENDAS","No se puede dejar el paquete","No se puede realizar la entrega en lugar seguro."],
+["🏠 VIVIENDAS","No autorizado a dejarlo","No se dispone de autorización para dejar el envío."],
+["🏠 VIVIENDAS","Cliente solicita otra entrega","Destinatario solicita nueva entrega."],
+["🏠 VIVIENDAS","Rechaza el envío","Destinatario rechaza el envío."],
+["🏠 VIVIENDAS","Dirección incompleta","Dirección incompleta. No se localiza el domicilio."],
+["🏠 VIVIENDAS","Número incorrecto","No se localiza el número indicado."],
+["🏠 VIVIENDAS","Domicilio inexistente","No se localiza el domicilio indicado."],
+["🏠 VIVIENDAS","No localizo la calle","No se localiza la calle indicada. Comprobar dirección."],
+["🏠 VIVIENDAS","Acceso imposible","No se puede acceder al domicilio."],
+["🏠 VIVIENDAS","Timbre sin identificar","Timbre sin identificar. No se puede confirmar destinatario."],
+["🏠 VIVIENDAS","No abre la puerta","No se consigue acceder al portal."],
+["🏠 VIVIENDAS","Vecino no autorizado","No se realiza entrega a vecino no autorizado."],
+["🏠 VIVIENDAS","Sin autorización","No consta autorización para entregar a otra persona."],
+
+["🏢 EDIFICIOS Y COMUNIDADES","Portal cerrado","Portal cerrado. No se puede acceder al edificio."],
+["🏢 EDIFICIOS Y COMUNIDADES","Portero ausente","Portero o conserje ausente."],
+["🏢 EDIFICIOS Y COMUNIDADES","Conserjería cerrada","Conserjería cerrada. Sin posibilidad de entrega."],
+["🏢 EDIFICIOS Y COMUNIDADES","Conserje no acepta","Conserje no acepta el envío."],
+["🏢 EDIFICIOS Y COMUNIDADES","Sin acceso al bloque","No se dispone de acceso al bloque."],
+["🏢 EDIFICIOS Y COMUNIDADES","Piso no indicado","No consta piso o puerta. No se localiza destinatario."],
+["🏢 EDIFICIOS Y COMUNIDADES","Puerta no identificada","No se identifica la puerta del destinatario."],
+["🏢 EDIFICIOS Y COMUNIDADES","Ascensor averiado","Ascensor averiado. Acceso al domicilio complicado."],
+["🏢 EDIFICIOS Y COMUNIDADES","Acceso restringido","Acceso restringido al edificio."],
+["🏢 EDIFICIOS Y COMUNIDADES","Urbanización cerrada","Urbanización cerrada. Sin acceso."],
+["🏢 EDIFICIOS Y COMUNIDADES","No permiten acceder","No permiten el acceso al edificio."],
+
+["🏪 LOCALES Y COMERCIOS","Local cerrado","Local cerrado en el momento de la visita."],
+["🏪 LOCALES Y COMERCIOS","Fuera de horario","Establecimiento fuera de horario comercial."],
+["🏪 LOCALES Y COMERCIOS","Cerrado por vacaciones","Establecimiento cerrado por vacaciones."],
+["🏪 LOCALES Y COMERCIOS","Cierre temporal","Establecimiento cerrado temporalmente."],
+["🏪 LOCALES Y COMERCIOS","Local en obras","Local en obras. No se puede realizar la entrega."],
+["🏪 LOCALES Y COMERCIOS","Negocio trasladado","El negocio parece trasladado. Comprobar dirección."],
+["🏪 LOCALES Y COMERCIOS","Negocio inexistente","No se localiza el establecimiento indicado."],
+["🏪 LOCALES Y COMERCIOS","No hay personal","No hay personal disponible para recibir el envío."],
+["🏪 LOCALES Y COMERCIOS","No aceptan el paquete","En el establecimiento no aceptan el envío."],
+["🏪 LOCALES Y COMERCIOS","Recepción cerrada","Recepción cerrada en el momento de la visita."],
+["🏪 LOCALES Y COMERCIOS","Horario de apertura","Establecimiento cerrado. Pendiente de horario de apertura."],
+
+["🏭 NAVES Y EMPRESAS","Nave cerrada","Nave o empresa cerrada."],
+["🏭 NAVES Y EMPRESAS","Empresa sin personal","No se localiza personal para recibir el envío."],
+["🏭 NAVES Y EMPRESAS","Acceso a polígono","No se puede acceder al polígono industrial."],
+["🏭 NAVES Y EMPRESAS","Acceso restringido","Acceso restringido a las instalaciones."],
+["🏭 NAVES Y EMPRESAS","Dirección de nave incorrecta","No se localiza la nave indicada."],
+["🏭 NAVES Y EMPRESAS","Muelle de carga cerrado","Muelle de carga cerrado o sin acceso."],
+["🏭 NAVES Y EMPRESAS","Recepción no disponible","Recepción no disponible para recibir el envío."],
+
+["📦 INCIDENCIAS DE PAQUETES","Paquete dañado","Se observa daño exterior en el embalaje."],
+["📦 INCIDENCIAS DE PAQUETES","Embalaje deteriorado","Embalaje deteriorado. Seguir procedimiento de empresa."],
+["📦 INCIDENCIAS DE PAQUETES","Falta un bulto","Entrega incompleta. Falta un bulto del envío."],
+["📦 INCIDENCIAS DE PAQUETES","Paquete no localizado","No se localiza el paquete para realizar la entrega."],
+["📦 INCIDENCIAS DE PAQUETES","Destinatario lo rechaza","Destinatario rechaza la recepción del envío."],
+["📦 INCIDENCIAS DE PAQUETES","Envío no aceptado","El envío no es aceptado por el destinatario."],
+["📦 INCIDENCIAS DE PAQUETES","Etiqueta ilegible","Etiqueta ilegible. No se identifican los datos del envío."],
+["📦 INCIDENCIAS DE PAQUETES","Etiqueta dañada","Etiqueta deteriorada. Dificulta la identificación del envío."],
+
+["💶 CONTRA REEMBOLSO","No tiene el importe","Destinatario no dispone del importe del reembolso."],
+["💶 CONTRA REEMBOLSO","No acepta el importe","Destinatario no acepta el importe indicado."],
+["💶 CONTRA REEMBOLSO","No paga el reembolso","No se realiza la entrega por falta de pago del reembolso."],
+["💶 CONTRA REEMBOLSO","Reembolso no preparado","Destinatario no dispone del pago preparado."],
+["💶 CONTRA REEMBOLSO","Ausente en reembolso","Destinatario ausente. Envío con reembolso pendiente."],
+
+["🔄 RECOGIDAS","Cliente ausente","No se localiza al cliente para realizar la recogida."],
+["🔄 RECOGIDAS","No contesta recogida","Se intenta contactar con el cliente sin respuesta."],
+["🔄 RECOGIDAS","Local cerrado recogida","Local cerrado en el momento de realizar la recogida."],
+["🔄 RECOGIDAS","Paquete no preparado","El envío no está preparado para su recogida."],
+["🔄 RECOGIDAS","Paquete no localizado","No se localiza el paquete solicitado para recoger."],
+["🔄 RECOGIDAS","Recogida cancelada","Recogida cancelada por el cliente."],
+["🔄 RECOGIDAS","Cliente no entrega","Cliente no entrega el paquete en el momento de la visita."],
+["🔄 RECOGIDAS","Bulto no disponible","Bulto no disponible para realizar la recogida."],
+["🔄 RECOGIDAS","Paquete mal preparado","Paquete no preparado correctamente para la recogida."],
+["🔄 RECOGIDAS","Sin etiqueta","Paquete sin etiqueta identificativa."],
+["🔄 RECOGIDAS","Cantidad incorrecta","Cantidad de bultos preparada no coincide con la recogida."],
+["🔄 RECOGIDAS","Recogida realizada","Recogida realizada correctamente."],
+["🔄 RECOGIDAS","Dirección recogida incorrecta","No se localiza la dirección indicada para la recogida."],
+["🔄 RECOGIDAS","Acceso imposible recogida","No se puede acceder al punto de recogida."]
+];
+
+function tab(id,btn){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function pintar(datos){
+  document.getElementById("lista").innerHTML=datos.map(x=>
+    `<div class="phrase">
+      <small>${x[0]}</small><br>
+      <b>${x[1]}</b><br>
+      ${x[2]}<br>
+      <button class="copy" onclick='copiar(${JSON.stringify(x[2])})'>Copiar texto</button>
+    </div>`
+  ).join("");
+}
+
+function buscar(){
+  const q=document.getElementById("busqueda").value.toLowerCase();
+  pintar(incidencias.filter(x=>x.join(" ").toLowerCase().includes(q)));
+}
+
+function copiar(t){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(t).then(()=>alert("Texto copiado"));
+  }else{
+    alert(t);
+  }
+}
+
+pintar(incidencias);
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
