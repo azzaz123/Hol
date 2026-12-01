@@ -1,4 +1,4 @@
-const CACHE_NAME = "ayuda-gls-v3";
+const CACHE_NAME = "ayuda-gls-v4";
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
