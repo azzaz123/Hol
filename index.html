@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -28,6 +27,8 @@ p{line-height:1.45}
 input{width:100%;padding:13px;border:1px solid #bbb;border-radius:9px;font-size:16px}
 .small{color:#666;font-size:12px;line-height:1.5}
 .category{background:#e6a000;padding:10px;border-radius:8px;margin-top:18px;font-weight:bold}
+
+#zonas .zhero{background:#222;color:white;padding:20px;border-radius:16px;margin:12px 0} #zonas .zhero h2{color:#ffcb45;margin:0} .zstats{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-size:14px}.zstats strong{display:block;font-size:26px}.ztrack{height:9px;background:#555;border-radius:20px;overflow:hidden}.zfill{height:100%;background:#ffbf24;transition:width .2s}.zgroup{background:white;border-radius:12px;margin:12px 0;overflow:hidden;border:1px solid #e1e4e8}.zgroup summary{padding:16px;cursor:pointer;font-weight:bold;border-left:5px solid var(--zc)}.zgroup summary span{float:right;font-size:12px;color:#666}.zstreet{display:flex;align-items:center;gap:10px;padding:13px;border-top:1px solid #eee}.zstreet label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}.zstreet input{width:21px;height:21px;accent-color:#15803d;flex-shrink:0}.zstreet a{color:#222;background:#f0f2f5;border-radius:8px;padding:9px;text-decoration:none;font-size:12px}.zstreet:has(input:checked) label span{text-decoration:line-through;color:#777}.ztools{display:flex;gap:8px;align-items:center;margin:12px 0}.ztools button{background:white;border:1px solid #ccc;border-radius:9px;padding:12px;cursor:pointer;white-space:nowrap} nav button{min-width:0} @media(max-width:380px){nav button{font-size:11px}}
 </style>
 </head>
 <body>
@@ -41,6 +42,7 @@ input{width:100%;padding:13px;border:1px solid #bbb;border-radius:9px;font-size:
 <button class="active" onclick="tab('hablar',this)">Cómo hablar</button>
 <button onclick="tab('pda',this)">Chuleta PDA</button>
 <button onclick="tab('recogidas',this)">Recogidas</button>
+<button onclick="tab('zonas',this)">Zonas</button>
 </nav>
 
 <main>
@@ -128,6 +130,7 @@ input{width:100%;padding:13px;border:1px solid #bbb;border-radius:9px;font-size:
 </div>
 </section>
 
+<section id="zonas"><div class="zhero"><p class="small" style="color:#ddd;margin:0 0 8px">SEVILLA CENTRO · 41004</p><h2>Zonas de reparto</h2><p>Completa un grupo antes de pasar al siguiente.</p><div class="zstats"><div><strong>6</strong>Zonas</div><div><strong>40</strong>Calles</div><div><strong id="zcount">0/40</strong>Completadas</div></div><div class="ztrack" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div class="zfill" id="zfill"></div></div></div><div class="ztools"><input id="zsearch" placeholder="Buscar calle o zona…" aria-label="Buscar calle o zona" oninput="zrender()"><button onclick="zreset()">Reiniciar</button></div><div id="zlist"></div><p class="small">Agrupación orientativa por proximidad, no una ruta optimizada. Marca una calle cuando hayas terminado todos sus paquetes. Comprueba los portales y accesos.</p></section>
 <div class="card small">
 Las observaciones son ejemplos orientativos y no sustituyen los códigos oficiales de GLS. Selecciona siempre el motivo real en la PDA. No marques una entrega, rechazo o recogida como realizada si no lo está. Respeta las autorizaciones y los procedimientos de entrega.
 </div>
@@ -258,6 +261,16 @@ if("serviceWorker" in navigator){
     navigator.serviceWorker.register("./sw.js").catch(()=>{});
   });
 }
+
+const zg=[["Sierpes y Cerrajería", "#2563eb", ["Sierpes", "Cerrajería", "Cuna", "Buiza y Mensaque", "General Polavieja", "Sagasta"]], ["Salvador", "#15803d", ["Plaza del Salvador", "Córdoba", "Puente y Pellón", "Plaza Jesús de la Pasión", "Villegas", "Alcaicería de la Loza", "Huelva"]], ["Alfalfa", "#c2410c", ["Pérez Galdós", "Golfo", "Boteros", "Cabeza del Rey Don Pedro", "Don Alonso el Sabio", "Cuesta del Rosario", "Corral del Rey"]], ["Francos y San Francisco", "#7e22ce", ["Francos", "Chapineros", "Álvarez Quintero", "Chicarreros", "Plaza de San Francisco", "Hernando Colón", "Florentín"]], ["Catedral y Santa Cruz", "#be123c", ["Alemanes", "Placentines, 2", "Estrella", "Mateos Gago", "Ángeles", "Guzmán el Bueno", "Madre Mercedes Trullás", "Compañía", "Luchana", "Pasaje de Andreu"]], ["Constitución y Puerta de Jerez", "#0e7490", ["Avenida de la Constitución", "Plaza Puerta de Jerez", "San Fernando"]]];
+let zd={};try{zd=JSON.parse(localStorage.getItem('gls-zonas-v1')||'{}')||{}}catch(e){}
+const zn=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function zsave(){try{localStorage.setItem('gls-zonas-v1',JSON.stringify(zd))}catch(e){}}
+function zprogress(){let n=zg.flatMap(g=>g[2]).filter(s=>zd[s]).length;document.getElementById('zcount').textContent=n+'/40';document.getElementById('zfill').style.width=n/40*100+'%';document.querySelector('.ztrack').setAttribute('aria-valuenow',n);zg.forEach((g,i)=>{let el=document.getElementById('zg'+i);if(el)el.textContent=g[2].filter(s=>zd[s]).length+'/'+g[2].length;});}
+function zrender(){const q=zn(document.getElementById('zsearch').value.trim());const root=document.getElementById('zlist');root.replaceChildren();zg.forEach((g,i)=>{let streets=g[2].filter(s=>zn(s+' '+g[0]).includes(q));if(!streets.length)return;let d=document.createElement('details');d.className='zgroup';d.open=true;d.style.setProperty('--zc',g[1]);let h=document.createElement('summary');h.textContent='0'+(i+1)+' · '+g[0];let count=document.createElement('span');count.id='zg'+i;h.append(count);d.append(h);streets.forEach(s=>{let r=document.createElement('div');r.className='zstreet';let l=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');c.type='checkbox';c.checked=!!zd[s];c.onchange=()=>{zd[s]=c.checked;zsave();zprogress()};t.textContent=s;l.append(c,t);let a=document.createElement('a');a.textContent='Mapa ↗';a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s+', Sevilla, España');a.target='_blank';a.rel='noopener noreferrer';r.append(l,a);d.append(r)});root.append(d)});if(!root.children.length)root.textContent='No se encontraron calles.';zprogress()}
+function zreset(){if(confirm('¿Reiniciar todas las calles de la jornada?')){zd={};zsave();zrender()}}
+zrender();
+
 </script>
 </body>
 </html>
